@@ -1392,6 +1392,10 @@ void escrido::CTagBlock::AppendChar( const char cChar_i )
           // Switch "append an identifier and a text" mode to "OFF"
           this->fAppIdentTextMode = append_ident_text_mode::OFF;
 
+          // Let step 2 handle a possible table cell separator.
+          if( cChar_i == '|' && !faWriteMode.empty() )
+            break;
+
           // Add the character in the default way.
           AppendCharDefault( cChar_i );
         }
@@ -1441,6 +1445,10 @@ void escrido::CTagBlock::AppendChar( const char cChar_i )
 
           // Add a blank space in the default way.
           AppendCharDefault( ' ' );
+
+          // Let step 2 handle a possible table cell separator.
+          if( cChar_i == '|' && !faWriteMode.empty() )
+            break;
 
           // Add the character in the default way.
           AppendCharDefault( cChar_i );
